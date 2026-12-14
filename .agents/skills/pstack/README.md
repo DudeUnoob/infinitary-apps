@@ -37,5 +37,10 @@ The [source revision](https://github.com/cursor/plugins/tree/ff7fef59d8ac8536d08
 The [Claude Code tree](https://github.com/cursor/plugins/tree/ff7fef59d8ac8536d08708e1478b23a7877165bb/harness/pstack) is a generated adapter to the same source.
 The original [MIT license](LICENSE.txt) applies to pstack.
 
-After updating the source, run `node scripts/pstack.mjs`, review removed or renamed files, then run `pnpm exec vitest run src/core/runbooks/pstack.test.ts`.
+After updating the source, run `node scripts/pstack.mjs` and commit the resulting guidance and `.generated.json` together.
+The manifest records the last generated content of each file by SHA-256 digest. Regeneration removes retired copies and leaves independently authored files in place.
+If a local edit conflicts with an update or removal, move your changes to a separate file, restore the generated copy and run the command again.
+Review the diff and re-add the updated runbook in Infinitary.
+
+Run `node --test scripts/pstack.test.mjs` for the regeneration cases and `pnpm exec vitest run src/core/runbooks/pstack.test.ts` for the loader.
 The test opens the staged files through the Pi loader in a fresh directory and compares them with the original.

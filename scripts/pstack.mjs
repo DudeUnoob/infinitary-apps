@@ -1,11 +1,20 @@
 // Regenerate only the guidance admitted by Infinitary. Executables stay in the checkout.
-import { copyFileSync, lstatSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import {
+  lstatSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  unlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 
 const repo = dirname(import.meta.dirname);
 const source = join(repo, "third_party/pstack");
 const target = join(repo, ".agents/skills/pstack");
-const generated = new Set();
+const generated = new Map();
+const digest = (data) => createHash("sha256").update(data).digest("hex");
 
 function destination(name) {
   let path = repo;
@@ -24,33 +33,52 @@ function destination(name) {
 const manifest = destination(".generated.json");
 const previous = lstatSync(manifest, { throwIfNoEntry: false })
   ? JSON.parse(readFileSync(manifest, "utf8"))
-  : [];
+  : {};
 
-function copy(from, to = from) {
+function collect(from, to = from) {
   const name = to.split(sep).join("/");
   if (name.startsWith("skills/pstack-entry/")) return;
-  const path = destination(name);
-  generated.add(name);
-  mkdirSync(dirname(path), { recursive: true });
-  copyFileSync(join(source, from), path);
+  generated.set(name, readFileSync(join(source, from)));
 }
 
-copy("LICENSE", "LICENSE.txt");
+collect("LICENSE", "LICENSE.txt");
 for (const file of readdirSync(join(source, "skills"), { recursive: true })) {
   if (!file.split(/[\\/]/).includes("scripts") && /\.(md|json)$/.test(file)) {
-    copy(join("skills", file));
+    collect(join("skills", file));
   }
 }
 for (const agent of readdirSync(join(source, "agents"))) {
-  copy(join("agents", agent), join("skills/poteto-mode/agents", agent));
+  collect(join("agents", agent), join("skills/poteto-mode/agents", agent));
 }
 
-for (const name of previous) {
-  if (generated.has(name) || name.startsWith("skills/pstack-entry/")) continue;
-  if (!name.startsWith("skills/") || name.split("/").includes("scripts")) {
+const next = Object.fromEntries(
+  [...generated.keys()].sort().map((name) => [name, digest(generated.get(name))]),
+);
+const removals = [];
+const writes = [];
+for (const name of new Set([...Object.keys(previous), ...generated.keys()])) {
+  if (name.startsWith("skills/pstack-entry/")) continue;
+  if (
+    !generated.has(name) &&
+    (!name.startsWith("skills/") || name.split("/").includes("scripts"))
+  ) {
     throw new Error(`Unexpected generated file: ${name}`);
   }
   const path = destination(name);
-  if (lstatSync(path, { throwIfNoEntry: false })?.isFile()) unlinkSync(path);
+  const stat = lstatSync(path, { throwIfNoEntry: false });
+  if (stat) {
+    if (!stat.isFile()) throw new Error(`Expected a file: ${name}`);
+    const current = digest(readFileSync(path));
+    if (current === next[name]) continue;
+    if (current !== previous[name]) throw new Error(`Local changes in ${name}`);
+    if (!generated.has(name)) removals.push(path);
+  }
+  if (generated.has(name)) writes.push([path, generated.get(name)]);
 }
-writeFileSync(manifest, JSON.stringify([...generated].sort(), null, 2) + "\n");
+
+for (const path of removals) unlinkSync(path);
+for (const [path, data] of writes) {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, data);
+}
+writeFileSync(manifest, JSON.stringify(next, null, 2) + "\n");

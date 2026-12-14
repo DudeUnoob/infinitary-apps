@@ -1,0 +1,22 @@
+{
+  "id": "pstack",
+  "name": "pstack",
+  "author": "Infinitary workflow contributors",
+  "version": "0.1.0",
+  "description": "Choose a way to tackle a coding task and agree on how to prove it works.",
+  "firstmate": "guide.md",
+  "firstmateWhen": "the captain requests pstack or poteto-mode for project work",
+  "crew": [
+    {
+      "file": "workflow.md",
+      "when": {
+        "kind": ["research", "plan", "implement", "fix", "chore"],
+        "place": ["project"]
+      }
+    },
+    {
+      "file": "review.md",
+      "when": { "kind": ["review"], "place": ["project"] }
+    }
+  ]
+}

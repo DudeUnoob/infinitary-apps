@@ -13854,6 +13854,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Programs`;
   }
+  function settingsRunbookPstackDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اطلب استخدام pstack لإعادة إظهار الخطأ وإصلاحه والتحقق من النتيجة قبل فتح طلب سحب.`;
+      case "de":
+        return `Bitte um pstack, um einen Fehler nachzustellen, zu beheben und das Ergebnis vor dem Öffnen eines Pull Requests zu prüfen.`;
+      case "es":
+        return `Pide usar pstack para reproducir un error, corregirlo y verificar el resultado antes de abrir una solicitud de cambios.`;
+      case "fr":
+        return `Demandez à utiliser pstack pour reproduire un bug, le corriger et vérifier le résultat avant d’ouvrir une demande de tirage.`;
+      case "ja":
+        return `pstack を指定すると、バグを再現して修正し、結果を確認してからプルリクエストを開きます。`;
+      case "ko":
+        return `pstack을 요청하면 버그를 재현하고 수정한 다음 결과를 확인하고 풀 리퀘스트를 열어요.`;
+      case "pt-BR":
+        return `Peça para usar o pstack para reproduzir um erro, corrigi-lo e verificar o resultado antes de abrir um pull request.`;
+      case "ru":
+        return `Попросите использовать pstack, чтобы воспроизвести ошибку, исправить её и проверить результат перед открытием пул-реквеста.`;
+      case "vi":
+        return `Yêu cầu dùng pstack để tái hiện lỗi, sửa lỗi và xác minh kết quả trước khi mở pull request.`;
+      case "zh-Hans":
+        return `要求使用 pstack 来复现并修复错误，在验证结果后再创建拉取请求。`;
+      case "zh-Hant":
+        return `要求使用 pstack 重現並修正錯誤，驗證結果後再建立 pull request。`;
+      case "en-XA":
+        return `[Åšķ ƒöŕ þšţáçķ ţö ŕéþŕöðûçé á ƀûĝ, ƒîẋ îţ áñð ṽéŕîƒý ţĥé ŕéšûļţ ƀéƒöŕé öþéñîñĝ á þûļļ ŕéǫûéšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ask for pstack to reproduce a bug, fix it and verify the result before opening a pull request.‬`;
+    }
+    return `Ask for pstack to reproduce a bug, fix it and verify the result before opening a pull request.`;
+  }
+  function settingsRunbookPstackName() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `pstack`;
+      case "de":
+        return `pstack`;
+      case "es":
+        return `pstack`;
+      case "fr":
+        return `pstack`;
+      case "ja":
+        return `pstack`;
+      case "ko":
+        return `pstack`;
+      case "pt-BR":
+        return `pstack`;
+      case "ru":
+        return `pstack`;
+      case "vi":
+        return `pstack`;
+      case "zh-Hans":
+        return `pstack`;
+      case "zh-Hant":
+        return `pstack`;
+      case "en-XA":
+        return `[þšţáçķ ~~]`;
+      case "ar-XB":
+        return `‮pstack‬`;
+    }
+    return `pstack`;
+  }
   function settingsRunbookPullCommentsDescription() {
     switch (currentLanguage()) {
       case "ar":
@@ -24081,6 +24143,7 @@ ${events}` : prompt;
       name: settingsRunbookProgramsName,
       description: settingsRunbookProgramsDescription
     },
+    pstack: { name: settingsRunbookPstackName, description: settingsRunbookPstackDescription },
     "pull-comments": {
       name: settingsRunbookPullCommentsName,
       description: settingsRunbookPullCommentsDescription

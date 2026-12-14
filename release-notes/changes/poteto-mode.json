@@ -7,7 +7,7 @@
       "title": "Use Poteto Mode from the message box",
       "body": "Switch on Poteto Mode for the current project. Type a slash to find a skill and open the gear to choose models, save lessons or see recent work.",
       "noPicture": "The controls appear in the desktop message box.",
-      "docsSite": ["runbooks"],
+      "noDocsSite": "This fork-only desktop preview is documented in the fork’s pstack setup guide.",
       "provenance": { "origin": "change" }
     }
   ],

@@ -233,8 +233,16 @@ export function PotetoBar({
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
   const [dismissed, setDismissed] = useState(false);
-  const text = useShellStore((s) => s.inputText);
-  const caret = useShellStore((s) => s.inputCaret);
+  // Plain typing should not subscribe a second renderer to every keystroke.
+  const chips = useShellStore((s) =>
+    s.inputText.includes("/") ? commands(s.inputText).join(" ") : "",
+  );
+  const text = useShellStore((s) =>
+    s.inputText.includes("/") && completion(s.inputText, s.inputCaret ?? s.inputText.length)
+      ? s.inputText
+      : "",
+  );
+  const caret = useShellStore((s) => (text ? s.inputCaret : null));
   const bar = useRef<HTMLDivElement>(null);
   const menu = focused && !dismissed ? completion(text, caret ?? text.length) : null;
   const options = menu?.options ?? [];
@@ -350,9 +358,12 @@ export function PotetoBar({
       <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
         {label} ⚙
       </button>
-      {commands(text).map((name) => (
-        <mark key={name}>{name}</mark>
-      ))}
+      {chips
+        .split(" ")
+        .filter(Boolean)
+        .map((name) => (
+          <mark key={name}>{name}</mark>
+        ))}
       {error && <span role="alert">{m.recordTryAgain()}</span>}
       {open && <Panel key={project} project={project} mode={mode} save={save} />}
       {!open && options.length > 0 && (

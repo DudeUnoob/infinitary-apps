@@ -60,6 +60,8 @@ jobs:
           echo "RESOURCES=$app/Contents/Resources" >> "$GITHUB_ENV"
           cp dist/Infinitary-pstack-mac-universal.dmg installers/
       - name: Package Windows x64 setup and run its application
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
         if: runner.os == 'Windows'
         run: |
           node scripts/build-tailscale.ts --target=win32-x64
@@ -69,7 +71,7 @@ jobs:
             -c.nsis.artifactName=Infinitary-pstack-windows-x64-setup.exe
           answer="$(cd dist/win-unpacked && ./Infinitary.exe work version)"
           grep -F "Infinitary $VERSION " <<< "$answer"
-          RUNNER_ENVIRONMENT="${{ runner.environment }}" node scripts/pstack-windows-smoke.mjs
+          node scripts/pstack-windows-smoke.mjs
           echo 'RESOURCES=dist/win-unpacked/resources' >> "$GITHUB_ENV"
           cp dist/Infinitary-pstack-windows-x64-setup.exe installers/
       - uses: ./.github/actions/electron-builder-tools

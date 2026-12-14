@@ -7,6 +7,7 @@ import {
   GATED_CHECK_PLACEHOLDER,
   GATED_PLACEHOLDER,
   isFirstRunHint,
+  showsStageGreeting,
   STANDARD_PLACEHOLDER,
   STANDARD_PLACEHOLDER_SHORT,
   STANDARD_PLACEHOLDER_SHORTEST,
@@ -328,7 +329,9 @@ export const HomePrompt = memo(function HomePrompt() {
         >
           <LastTurn />
         </div>
-        {!remote && !firstRun?.gateOpen && <PotetoBar focused={focused} input={inputRef} />}
+        {!remote && !firstRun?.gateOpen && !showsStageGreeting(firstRun, cardUp) && (
+          <PotetoBar focused={focused} input={inputRef} />
+        )}
         <VoiceInput
           mode={recordingHere ? "recording" : "idle"}
           width="100%"

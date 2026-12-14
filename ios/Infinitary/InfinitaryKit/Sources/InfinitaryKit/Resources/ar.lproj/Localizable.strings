@@ -5934,6 +5934,8 @@
 "settingsRunbookOutsideWorkItemsName" = "عناصر العمل الخارجية";
 "settingsRunbookProgramsDescription" = "كيف يصبح العمل الذي يستطيع نص برمجي أن يقرره برنامجًا: يسلّمه نائب القبطان إلى فرد من الطاقم، فيكتبه ويبدأه.";
 "settingsRunbookProgramsName" = "البرامج";
+"settingsRunbookPstackDescription" = "اطلب استخدام pstack لإعادة إظهار الخطأ وإصلاحه والتحقق من النتيجة قبل فتح طلب سحب.";
+"settingsRunbookPstackName" = "pstack";
 "settingsRunbookPullCommentsDescription" = "يجيب فرد الطاقم عن التعليقات على طلب السحب الخاص به حتى يُدمج: الإصلاحات الواضحة بنفسه، وغير الواضحة خيارًا لك.";
 "settingsRunbookPullCommentsName" = "تعليقات طلبات السحب";
 "settingsRunbookSequencesDescription" = "كيف يتناول نائب القبطان التخطيط والبناء والإصلاح والبحث.";

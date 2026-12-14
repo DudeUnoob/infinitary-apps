@@ -1871,6 +1871,8 @@
   "settingsRunbookOutsideWorkItemsName": "Elementos de trabajo externos",
   "settingsRunbookProgramsDescription": "Cómo el trabajo que un script puede decidir se convierte en un programa: el primer oficial lo pasa a un tripulante, que lo escribe y lo inicia.",
   "settingsRunbookProgramsName": "Programas",
+  "settingsRunbookPstackDescription": "Pide usar pstack para reproducir un error, corregirlo y verificar el resultado antes de abrir una solicitud de cambios.",
+  "settingsRunbookPstackName": "pstack",
   "settingsRunbookPullCommentsDescription": "Un tripulante responde a los comentarios de su solicitud de incorporación de cambios hasta que se fusiona: las correcciones claras por su cuenta, las dudosas como una elección para ti.",
   "settingsRunbookPullCommentsName": "Comentarios de solicitudes de incorporación de cambios",
   "settingsRunbookSequencesDescription": "Cómo aborda el primer oficial la planificación, la construcción, las correcciones y la investigación.",

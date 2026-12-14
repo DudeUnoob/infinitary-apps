@@ -7293,6 +7293,8 @@
     <string name="settingsRunbookOutsideWorkItemsName">Внешние запросы</string>
     <string name="settingsRunbookProgramsDescription">Как работа, которую можно решить скриптом, становится программой: старпом поручает её члену экипажа, а тот пишет скрипт и запускает его.</string>
     <string name="settingsRunbookProgramsName">Программы</string>
+    <string name="settingsRunbookPstackDescription">Попросите использовать pstack, чтобы воспроизвести ошибку, исправить её и проверить результат перед открытием пул-реквеста.</string>
+    <string name="settingsRunbookPstackName">pstack</string>
     <string name="settingsRunbookPullCommentsDescription">Член экипажа отвечает на комментарии к своему пул-реквесту, пока тот не будет слит: очевидные исправления вносит сам, а неочевидные приносит вам на выбор.</string>
     <string name="settingsRunbookPullCommentsName">Комментарии к пул-реквестам</string>
     <string name="settingsRunbookSequencesDescription">Как старпом подходит к планированию, разработке, исправлению ошибок и исследованиям.</string>

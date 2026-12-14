@@ -1799,6 +1799,8 @@
   "settingsRunbookOutsideWorkItemsName": "外部工作項目",
   "settingsRunbookProgramsDescription": "腳本能決定的工作如何變成程序：大副把它交給一位船員，由船員撰寫並啟動。",
   "settingsRunbookProgramsName": "程序",
+  "settingsRunbookPstackDescription": "要求使用 pstack 重現並修正錯誤，驗證結果後再建立 pull request。",
+  "settingsRunbookPstackName": "pstack",
   "settingsRunbookPullCommentsDescription": "船員會回覆自己 pull request 上的留言，直到合併：明確的修正自己完成，不明確的交給你選擇。",
   "settingsRunbookPullCommentsName": "pull request 留言",
   "settingsRunbookSequencesDescription": "大副如何著手規劃、建置、修正和研究。",

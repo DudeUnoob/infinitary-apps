@@ -105,6 +105,8 @@ Your work goes to the model provider you chose, and to GitHub or GitLab for a pr
 
 ## Build from source
 
+For this fork, follow the [pstack setup and first task](.agents/skills/pstack/README.md) to run the branch that includes the built-in runbook.
+
 ```sh
 git clone https://github.com/infinitary-labs/infinitary-apps.git
 cd infinitary-apps

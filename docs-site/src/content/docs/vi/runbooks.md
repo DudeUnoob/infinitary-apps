@@ -57,9 +57,10 @@ Quy trình đang tắt không hướng dẫn ai, nhưng vẫn nằm trong danh s
 ## Các quy trình tích hợp sẵn {#the-built-in-runbooks}
 
 Hầu hết các quy trình tích hợp sẵn bắt đầu ở trạng thái bật.
-Sáu quy trình bắt đầu ở trạng thái tắt cho đến khi bạn bật chúng: **Pull request theo lô**, **Bình luận pull request**, **Nhịp kiểm tra**, **Dọn dẹp máy tính**, **Kiến trúc nâng cao** và **Kiểm chứng hình thức**.
+Bảy quy trình bắt đầu ở trạng thái tắt cho đến khi bạn bật chúng: **pstack**, **Pull request theo lô**, **Bình luận pull request**, **Nhịp kiểm tra**, **Dọn dẹp máy tính**, **Kiến trúc nâng cao** và **Kiểm chứng hình thức**.
 **Dọn dẹp máy tính** chỉ bắt đầu ở trạng thái tắt khi cài mới: nếu bạn đã dùng Infinitary trước đây, nó giữ cài đặt bạn đã có.
 
+- **pstack**: Yêu cầu dùng pstack để tái hiện lỗi, sửa lỗi và xác minh kết quả trước khi mở pull request.
 - **Quy trình làm việc thường gặp**: cách thuyền phó tiếp cận việc lập kế hoạch, xây dựng, sửa lỗi và nghiên cứu.
 - **Đánh giá bàn giao**: cách các thủy thủ đánh giá các kiểm tra, các bản sửa và khi nào một thay đổi sẵn sàng để gộp, cho công việc đi qua pull request.
 - **Quy tắc kiểm thử**: cần kiểm thử gì khi một thủy thủ lập kế hoạch hoặc thay đổi một dự án.

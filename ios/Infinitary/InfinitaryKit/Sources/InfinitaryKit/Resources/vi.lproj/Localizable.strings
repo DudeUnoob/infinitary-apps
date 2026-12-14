@@ -5934,6 +5934,8 @@
 "settingsRunbookOutsideWorkItemsName" = "Mục công việc bên ngoài";
 "settingsRunbookProgramsDescription" = "Cách công việc mà kịch bản có thể tự quyết định trở thành một chương trình: thuyền phó giao cho một thủy thủ viết và khởi chạy nó.";
 "settingsRunbookProgramsName" = "Chương trình";
+"settingsRunbookPstackDescription" = "Yêu cầu dùng pstack để tái hiện lỗi, sửa lỗi và xác minh kết quả trước khi mở pull request.";
+"settingsRunbookPstackName" = "pstack";
 "settingsRunbookPullCommentsDescription" = "Một thủy thủ trả lời các bình luận trên pull request của mình cho đến khi gộp: tự sửa các điểm rõ ràng, đưa các điểm chưa rõ thành lựa chọn cho bạn.";
 "settingsRunbookPullCommentsName" = "Bình luận pull request";
 "settingsRunbookSequencesDescription" = "Cách thuyền phó tiếp cận việc lập kế hoạch, xây dựng, sửa chữa và nghiên cứu.";

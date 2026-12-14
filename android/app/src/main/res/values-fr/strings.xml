@@ -7067,6 +7067,8 @@
     <string name="settingsRunbookOutsideWorkItemsName">Éléments de travail externes</string>
     <string name="settingsRunbookProgramsDescription">Comment un travail qu’un script peut décider devient un programme : le second le confie à un équipier, qui l’écrit et le lance.</string>
     <string name="settingsRunbookProgramsName">Programmes</string>
+    <string name="settingsRunbookPstackDescription">Demandez à utiliser pstack pour reproduire un bug, le corriger et vérifier le résultat avant d’ouvrir une demande de tirage.</string>
+    <string name="settingsRunbookPstackName">pstack</string>
     <string name="settingsRunbookPullCommentsDescription">Un équipier répond aux commentaires de sa demande de tirage jusqu’à la fusion : les correctifs clairs par lui-même, les autres sous forme de choix pour vous.</string>
     <string name="settingsRunbookPullCommentsName">Commentaires de demande de tirage</string>
     <string name="settingsRunbookSequencesDescription">Comment le second aborde la planification, la construction, les correctifs et la recherche.</string>

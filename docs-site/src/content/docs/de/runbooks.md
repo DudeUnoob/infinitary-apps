@@ -57,9 +57,10 @@ Ein ausgeschalteter Leitfaden leitet niemanden an, bleibt aber in der Liste, dam
 ## Die mitgelieferten Leitfäden {#the-built-in-runbooks}
 
 Die meisten mitgelieferten Leitfäden sind anfangs eingeschaltet.
-Sechs sind anfangs aus, bis du sie einschaltest: **Gebündelte Pull Requests**, **Pull-Request-Kommentare**, **Herzschlag**, **Computer aufräumen**, **Erweiterte Architektur** und **Formale Verifikation**.
+Sieben sind anfangs aus, bis du sie einschaltest: **pstack**, **Gebündelte Pull Requests**, **Pull-Request-Kommentare**, **Herzschlag**, **Computer aufräumen**, **Erweiterte Architektur** und **Formale Verifikation**.
 **Computer aufräumen** ist nur bei einer neuen Installation anfangs aus: Wenn du Infinitary schon vorher benutzt hast, bleibt es so eingestellt, wie du es hattest.
 
+- **pstack**: Bitte um pstack, um einen Fehler nachzustellen, zu beheben und das Ergebnis vor dem Öffnen eines Pull Requests zu prüfen.
 - **Gängige Abläufe**: wie dein erster Offizier an Planung, Bau, Fehlerbehebung und Recherche herangeht.
 - **Lieferurteil**: wie Crewmitglieder Überprüfungen und Reparaturen beurteilen und wann eine Änderung bereit zum Zusammenführen ist, bei Arbeit, die über einen Pull Request läuft.
 - **Testregeln**: was getestet wird, wenn ein Crewmitglied ein Projekt plant oder ändert.

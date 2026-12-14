@@ -35,5 +35,5 @@ patches/*.patch -text
 
 # Vendored pstack and the runbook guidance copied from it.
 third_party/pstack/** linguist-vendored
-.agents/skills/pstack/skills/** linguist-vendored
-.agents/skills/pstack/skills/pstack-entry/** -linguist-vendored
+resources/runbooks/pstack/skills/** linguist-vendored
+resources/runbooks/pstack/skills/pstack-entry/** -linguist-vendored

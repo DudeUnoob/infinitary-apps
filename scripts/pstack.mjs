@@ -12,7 +12,7 @@ import { dirname, join, relative, sep } from "node:path";
 
 const repo = dirname(import.meta.dirname);
 const source = join(repo, "third_party/pstack");
-const target = join(repo, ".agents/skills/pstack");
+const target = join(repo, "resources/runbooks/pstack");
 const generated = new Map();
 const digest = (data) => createHash("sha256").update(data).digest("hex");
 

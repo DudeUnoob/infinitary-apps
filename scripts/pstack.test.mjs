@@ -18,7 +18,7 @@ function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), "pstack-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const source = join(root, "third_party/pstack");
-  const target = join(root, ".agents/skills/pstack");
+  const target = join(root, "resources/runbooks/pstack");
   const script = join(root, "scripts/pstack.mjs");
   mkdirSync(dirname(script));
   copyFileSync(new URL("./pstack.mjs", import.meta.url), script);

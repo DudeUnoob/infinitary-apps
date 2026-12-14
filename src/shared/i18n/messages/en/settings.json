@@ -1835,6 +1835,8 @@
   "settingsRunbookOutsideWorkItemsName": "Outside work items",
   "settingsRunbookProgramsDescription": "How work a script can decide becomes a program: the first mate hands it to a crewmate, which writes and starts it.",
   "settingsRunbookProgramsName": "Programs",
+  "settingsRunbookPstackDescription": "Ask for pstack to reproduce a bug, fix it and verify the result before opening a pull request.",
+  "settingsRunbookPstackName": "pstack",
   "settingsRunbookPullCommentsDescription": "A crewmate answers comments on its pull request until it merges: clear fixes by itself, unclear ones as a choice for you.",
   "settingsRunbookPullCommentsName": "Pull request comments",
   "settingsRunbookSequencesDescription": "How the first mate approaches planning, building, fixing and research.",

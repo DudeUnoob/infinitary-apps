@@ -7,10 +7,10 @@ import {
   GATED_CHECK_PLACEHOLDER,
   GATED_PLACEHOLDER,
   isFirstRunHint,
-  showsStageGreeting,
   STANDARD_PLACEHOLDER,
   STANDARD_PLACEHOLDER_SHORT,
   STANDARD_PLACEHOLDER_SHORTEST,
+  showsStageGreeting,
   withDictationKey,
 } from "@shared/firstRun";
 import * as m from "@shared/i18n/messages.generated";

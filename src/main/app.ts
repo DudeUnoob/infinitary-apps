@@ -35,6 +35,7 @@ import { viewTailscale } from "@core/tailscale/privateNetwork";
 import { computerTrustSettled, trustComputerRootsInBackground } from "@core/trustedRoots";
 import { channelPolicyOf } from "@core/update/channelLock";
 import { DEV_STARTER_SETTING, markStarted } from "@core/update/devStarter";
+import { isPstackBuild } from "@core/update/pstackRelease";
 import { createInstalledUpdateChecker } from "@core/update/updateChecker";
 import { crewWorkHeldThere } from "@core/update/updateHold";
 import { configureWindowsGit, findWindowsGit } from "@core/windowsGit";
@@ -69,6 +70,7 @@ import {
   entryWaitMs,
   LET_GO_JOB_ARG,
   noteStartedHere,
+  recoverPstackWindow,
   START_HERE_ARG,
   startedHere,
 } from "./besideRun";
@@ -460,7 +462,16 @@ export async function startApp(
       : undefined;
   // Start it here: the person chose this window's own first mate over waiting
   // for the command that ended, which no later launch waits for again.
-  const startsHere = !windowless && process.argv.includes(START_HERE_ARG);
+  // A failed or replaced scheduled process on Windows can strand the window
+  // waiting on the previous executable. Reuse the existing "Start it here"
+  // path only after a verified stop. All lock and saved-data checks still run.
+  const recoverPstack =
+    !windowless &&
+    hostPlatform() === "win32" &&
+    app.isPackaged &&
+    isPstackBuild(app.getVersion()) &&
+    recoverPstackWindow(readRunStatus(dataDir));
+  const startsHere = !windowless && (process.argv.includes(START_HERE_ARG) || recoverPstack);
   if (startsHere) noteStartedHere(dataDir, readRunStatus(dataDir));
   // This user's work: a computer that joins here runs its home's work
   // there, and a computer a command or its address added controls its

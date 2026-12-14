@@ -30,6 +30,7 @@ import {
   readLinuxInstallation,
 } from "./linuxInstall";
 import { createMacUpdateChecker, type MacUpdateDriver } from "./macUpdates";
+import { forkReleases, isPstackBuild, readPstackRelease } from "./pstackRelease";
 import {
   BUILDS_URL,
   type BuildDownload,
@@ -150,6 +151,7 @@ export function cannotFollow(reason: AppFollowReason, problem?: string): AppFoll
 }
 
 export type CreateUpdateCheckerOptions = {
+  pstack?: boolean;
   currentVersion: string;
   /**
    * The installation's subscription, asked on every check: the installer
@@ -369,13 +371,14 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
       // A cask that follows another channel than the locked one moves to the
       // locked one's cask only once that cask is newer: the copy never goes
       // back to an older version, and upgrading its own cask would leave the lock.
-      upgradeCommand: readsBuilds
-        ? ""
-        : caskChannel && caskChannel !== channel
-          ? updateAvailable
-            ? caskSwitchCommand(caskChannel, channel, tap)
-            : ""
-          : upgradeCommandFor(channel, tap),
+      upgradeCommand:
+        readsBuilds || options.pstack
+          ? ""
+          : caskChannel && caskChannel !== channel
+            ? updateAvailable
+              ? caskSwitchCommand(caskChannel, channel, tap)
+              : ""
+            : upgradeCommandFor(channel, tap),
       ...(options.saveChannel ? { channelChoice: true } : {}),
       ...(lock
         ? {
@@ -459,6 +462,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
   }
 
   async function readOffer(channel: UpdateChannel, tap: TapNames): Promise<Offer | null> {
+    if (options.pstack) return readPstackRelease(fetchImpl, !!windows);
     if (linux)
       return readBuildsOffer(channel, {
         system: "linux",
@@ -582,7 +586,10 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
   async function openReleasePage(): Promise<void> {
     const status = await getStatus();
     await openExternal(
-      status.releaseUrl ?? releasesPageFor(status.channel, readsBuilds ? TAP : tapNow()),
+      status.releaseUrl ??
+        (options.pstack
+          ? forkReleases
+          : releasesPageFor(status.channel, readsBuilds ? TAP : tapNow())),
     );
   }
 
@@ -949,7 +956,12 @@ export function createInstalledUpdateChecker(
       ...(options.endForInstaller ? { end: options.endForInstaller } : {}),
       openExternal: options.openExternal,
     });
-  const installation = options.macDriver?.installation;
+  const pstack =
+    app.packaged &&
+    isPstackBuild(app.version) &&
+    (app.platform === "win32" || app.platform === "darwin");
+  // Local Mac signatures cannot authenticate an upstream Sparkle replacement.
+  const installation = pstack ? undefined : options.macDriver?.installation;
   const cannotUpdate =
     installation?.kind === "unknown" ? UPDATE_PROBLEMS.unknownInstallation : null;
   if (cannotUpdate) {
@@ -1072,6 +1084,7 @@ export function createInstalledUpdateChecker(
         }
       : { cannotFollow: followReason };
   const checker = createUpdateChecker({
+    pstack,
     currentVersion,
     // The installer's marker in this run's own data root: a dev or
     // isolated run never reads the installed app's subscription. An Arch or
@@ -1098,7 +1111,7 @@ export function createInstalledUpdateChecker(
     // A copy that takes its channel's newest from its own window offers
     // Stable or Alpha in Settings, as a direct Mac copy does; Homebrew, Arch
     // and NixOS copies follow the channel their package manager installs.
-    ...(windows || (linux?.package && INSTALLS_IN_APP[linux.package])
+    ...(!pstack && (windows || (linux?.package && INSTALLS_IN_APP[linux.package]))
       ? { saveChannel: (next: UpdateChannel) => chooseUpdateChannel(app.userDataDir, next) }
       : {}),
     ...(linux && options.relaunch

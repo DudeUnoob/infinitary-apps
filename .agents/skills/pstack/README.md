@@ -58,3 +58,11 @@ After updating the source, run `node scripts/pstack.mjs` and commit the resultin
 The manifest records each generated file's SHA-256 digest. Regeneration removes retired copies and leaves independently authored files in place.
 If an update conflicts with a local edit, move your edits to a separate file and restore the generated copy before retrying.
 Run `node --test scripts/pstack.test.mjs` for regeneration and `pnpm exec vitest run src/core/runbooks/pstack.test.ts` for the loader.
+
+## Updates and Windows recovery
+
+Versioned builds have a version ending in `-pstack.N`. Install one of these once to switch from the old preview to fork updates. Infinitary checks this fork's public releases periodically and from **Check for updates**. Windows offers a one-click installer after verifying the SHA-256 published by GitHub. Review the update and save work first. Mac users follow the version link to the verified release and replace the app manually because these local builds lack a shared Developer ID. Do not use the official upstream updater for an older pstack preview.
+
+On Windows, a recorded update (exit 75) or failed background launch now takes the existing **Start it here** path when the previous run has fully stopped. A live or unknown lock is never overridden. This keeps the development profile in place. Quit earlier copies before installing. If the problem continues, inspect the error lines in `%APPDATA%\infinitary-dev\run-last-stop.json`. Do not delete or reset your data.
+
+At 09:17 UTC daily, the fork checks the original project's main branch. If it is ahead, the sync workflow opens one cross-fork pull request or links to the existing one. GitHub must allow Actions to create pull requests. If blocked, the workflow summary provides the comparison link. Use a merge commit to retain ancestry. Pushes to the fork's main branch build and publish a new version after packaging checks. Conflicts, failed builds and failed uploads require attention before an update can be offered.

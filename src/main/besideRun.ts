@@ -157,6 +157,16 @@ export function betweenStops(
   return end.at === null || at.now - end.at < at.waitMs;
 }
 
+export function recoverPstackWindow(
+  status: Pick<RunStatus, "running" | "lastStop" | "problems">,
+): boolean {
+  return (
+    status.running === false &&
+    status.problems.length === 0 &&
+    (status.lastStop?.reason === "updated" || status.lastStop?.reason === "start-failed")
+  );
+}
+
 /** The argument Start it here starts the app again with: its own first mate, whatever entry is in place. */
 export const START_HERE_ARG = "--start-here";
 

@@ -180,6 +180,14 @@ Turning the phone makes the window again, and a reply that held the keyboard as 
 While a card's reply or the message box holds the software keyboard, a keyboard-down button sits inside the field just before send, on send's center line, as the iPhone's does (`PhoneHideKeyboard.swift`, INF-3106).
 That button, a flick or pull down anywhere on the card, a tap on the card's head and Back each put the keyboard down and keep the typed words; only a finger's drag counts, never the card following the caret, and a press held for text selection or a sideways swipe to the next card is no pull (`KeyboardDown.kt`).
 The focus then returns to the workspace, so its keys keep working.
+A card that takes replies, from a computer that takes notes (`card-annotations`), takes notes on its body as the iPhone does (`CardNotes.kt`): Point at sits inside the face's field before Add photos and steps aside while the field types, and the back's field, whose body has turned away, has none, and words selected in the body offer Annotate right after Copy in their menu.
+The field's hint keeps one line, so the empty field keeps one height however much room its controls leave.
+Point at's next tap on a part, or Annotate, opens the note editor inside the card under that part, as wide as the field, with what it names, a comment that may stay empty, Cancel and Queue, and Point at turns off once it has picked.
+The editor opens without the keyboard, as the iPhone's does.
+A tap brings the keyboard, and the pager and the message box step aside for the comment as for the reply; the card keeps the whole editor in view above the keyboard with a margin under it, as it keeps a reply, or only the comment with its Cancel and Queue when it has no room for the whole editor, Return queues, Ctrl- or Meta-Return queues and sends, and Escape closes an editor whose comment is empty; on a phone on its side the editor sets a short excerpt, the comment and its buttons on one row.
+Queued notes wait above the field on either side in the card's draft, under a count of notes not sent, each with Edit, which turns the card to its face, shows its part and opens its editor again, and Remove; as each note joins, the field with Point at comes into view under them, then the count, which wins when both cannot show.
+The field sends them with its reply, and the sent line in the thread on the card's back names each note, whose press turns the card to its face, lights its part in the body and brings it to the middle of the card, or says the card no longer has it.
+The phone lists `card-annotations` in its hello, so a sent line's notes come as notes, not folded into its words.
 The shown card reads its thread once the computer is in reach, again each time it comes back.
 A card is read once its body drew while it was shown at rest with the app in front, or once it rests on a phone whose WebView cannot draw a body; a card a press or a swipe passes before it draws was never read.
 A body kept while another tab showed hands back what it drew as its page takes it, so it counts as drawn again at once.
@@ -193,6 +201,9 @@ It has no reply field and is not marked seen; its minus is Hide, which gives the
 A window made again, as for a new appearance or language, keeps it, or keeps it hidden.
 A message sent while it stands names it as `pastCardId`.
 A card's pictures, project fonts, recordings, sound clips and proof logs come through the pinned connection by their minted names alone, as the iPhone's `CardAssets` reads them (`PhoneCardAssets`); any other address a body asks for loads nothing.
+A press in a body that sends its frame to a web address goes nowhere and the body stays, as on the iPhone: Android's WebView never asks the app about a frame's navigation to a web address, so the page's policy lets it reach the app's answer to each request, which gives it no content, and Chromium shows no page for that (`PhoneCardPage`).
+A frame sent to an address of another kind, such as a `data:` address, still leaves the body: the page's policy refuses it, Chromium's error page takes the body's place, and the watchdog (`PhoneCardWatchdog`) then stops the body, which no longer answers, and offers Retry.
+Safe Browsing is off for a body's page, since it loads nothing from the web, and its warning page would otherwise take the body's place.
 A read waits until the computer is in reach and asks again after a reconnect, so a card drawn before its pictures could be read still shows them.
 A recording or clip arrives in 1 MB pieces up to 16 MB, any other file up to 8 MB, and a body keeps up to 32 MB of what it read, in memory only.
 A body's `inf.data(src)` reaches native code only for a data file the body names; native code checks the minted name again and reads the computer's copy as text, up to 8 MB, each time it is asked (`inf:cards:data`, `docs/card-authoring.md`, "Data by reference").
@@ -553,7 +564,7 @@ A journey back without some of its iPhone part's cards names them here with the 
 | `cards-edges` | `testCardRowEdges` | `CardsEdgesJourney` |
 | `cards-swipe` | `testCardsSwipeToDecide` | Phase 3 |
 | `cards-place` | `testThreadKeepsItsPlace` | `CardsPlaceJourney` |
-| `cards-notes` | `testCardNotes` | Phase 1, pending INF-11845 |
+| `cards-notes` | `testCardNotes` | `CardsNotesJourney` |
 | `cards-diagram` | `testCardDiagramCover` | `CardsDiagramJourney` |
 | `cards-secret` | `testSecretAskKeptFromPhone` | `CardsSecretJourney` |
 | `cards-secret-bring` | `testSecretBringFromPhone` | `CardsSecretBringJourney` |

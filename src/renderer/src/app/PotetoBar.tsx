@@ -26,7 +26,7 @@ function Budget({ id, name }: { id: string; name: string }) {
         const value = repos.find((repo) => repo.id === id)?.costLimit;
         if (alive && value && "usd" in value) setAmount(String(value.usd));
       })
-      .catch(() => setStatus(m.nowPanelRowTryAgain()));
+      .catch(() => setStatus(m.recordTryAgain()));
     return () => {
       alive = false;
     };
@@ -41,7 +41,7 @@ function Budget({ id, name }: { id: string; name: string }) {
           await window.infinitary.repos.configure(id, { costLimit: { usd } });
           setStatus("✓");
         } catch {
-          setStatus(m.nowPanelRowTryAgain());
+          setStatus(m.recordTryAgain());
         }
       }}
     >
@@ -163,7 +163,9 @@ function Panel({
         .map((r) => (
           <Budget key={r.id} id={r.id ?? ""} name={r.name} />
         ))}
-      {repos.length > 0 && <small>{m.settingsProjectsCostDescription()}</small>}
+      {repos.some((r) => r.kind !== "personal" && r.id) && (
+        <small>{m.settingsProjectsCostDescription()}</small>
+      )}
       <strong>
         {m.settingsProjectsTasksLabel()} · {m.panelSettingsUsage()}
       </strong>
@@ -210,7 +212,7 @@ function Panel({
           </div>
         );
       })}
-      {error && <span role="alert">{m.nowPanelRowTryAgain()}</span>}
+      {error && <span role="alert">{m.recordTryAgain()}</span>}
     </div>
   );
 }
@@ -313,7 +315,8 @@ export function PotetoBar({
   }
   useEffect(() => {
     const field = input.current;
-    if (open || !field || !options.length) return;
+    const selected = options[active];
+    if (open || !field || !selected) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.isComposing || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey)
         return;
@@ -322,9 +325,9 @@ export function PotetoBar({
         setIndex((active + (event.key === "ArrowDown" ? 1 : -1) + options.length) % options.length);
       else if (
         event.key === "Tab" ||
-        (event.key === "Enter" && !commands(text).includes("/" + options[active]))
+        (event.key === "Enter" && !commands(text).includes("/" + selected))
       )
-        choose(options[active]);
+        choose(selected);
       else return;
       event.preventDefault();
       event.stopPropagation();
@@ -350,7 +353,7 @@ export function PotetoBar({
       {commands(text).map((name) => (
         <mark key={name}>{name}</mark>
       ))}
-      {error && <span role="alert">{m.nowPanelRowTryAgain()}</span>}
+      {error && <span role="alert">{m.recordTryAgain()}</span>}
       {open && <Panel key={project} project={project} mode={mode} save={save} />}
       {!open && options.length > 0 && (
         <div className="poteto-panel" aria-live="polite">

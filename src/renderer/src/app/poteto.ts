@@ -11,7 +11,7 @@ export const skills = [
 export function completion(text: string, caret: number) {
   const start = /(?:^|\s)\/([\w-]*)$/.exec(text.slice(0, caret));
   if (!start) return null;
-  const query = start[1].toLowerCase();
+  const query = (start[1] ?? "").toLowerCase();
   const from = caret - query.length - 1;
   const end = caret + (text.slice(caret).match(/^[\w-]*/)?.[0].length ?? 0);
   if (text[end] && !/\s/.test(text[end])) return null;

@@ -40,3 +40,24 @@ test("regeneration retires deleted and renamed guidance but preserves local file
     assert.equal(readFileSync(join(target, "skills/poteto-mode/playbooks/new.md"), "utf8"), "renamed");
   }
 });
+
+test("regeneration refuses to remove an edited copy when upstream retires it", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "pstack-edited-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const source = join(root, "third_party/pstack");
+  const script = join(root, "scripts/pstack.mjs");
+  mkdirSync(dirname(script));
+  copyFileSync(new URL("./pstack.mjs", import.meta.url), script);
+  mkdirSync(join(source, "skills/example"), { recursive: true });
+  mkdirSync(join(source, "agents"));
+  writeFileSync(join(source, "LICENSE"), "license");
+  const original = join(source, "skills/example/SKILL.md");
+  const installed = join(root, ".agents/skills/pstack/skills/example/SKILL.md");
+  writeFileSync(original, "upstream");
+  const generate = () => execFileSync(process.execPath, [script], { cwd: root, stdio: "pipe" });
+  generate();
+  writeFileSync(installed, "local edit");
+  rmSync(original);
+  assert.throws(generate, /skills[\\/]example[\\/]SKILL.md/);
+  assert.equal(readFileSync(installed, "utf8"), "local edit");
+});

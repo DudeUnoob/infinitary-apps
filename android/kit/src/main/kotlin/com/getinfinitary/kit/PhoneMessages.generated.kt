@@ -6165,6 +6165,8 @@ object PhoneMessages {
     fun `settingsRunbookOutsideWorkItemsName`(): String = PhoneWords.format("settingsRunbookOutsideWorkItemsName", listOf())
     fun `settingsRunbookProgramsDescription`(): String = PhoneWords.format("settingsRunbookProgramsDescription", listOf())
     fun `settingsRunbookProgramsName`(): String = PhoneWords.format("settingsRunbookProgramsName", listOf())
+    fun `settingsRunbookPstackDescription`(): String = PhoneWords.format("settingsRunbookPstackDescription", listOf())
+    fun `settingsRunbookPstackName`(): String = PhoneWords.format("settingsRunbookPstackName", listOf())
     fun `settingsRunbookPullCommentsDescription`(): String = PhoneWords.format("settingsRunbookPullCommentsDescription", listOf())
     fun `settingsRunbookPullCommentsName`(): String = PhoneWords.format("settingsRunbookPullCommentsName", listOf())
     fun `settingsRunbookSequencesDescription`(): String = PhoneWords.format("settingsRunbookSequencesDescription", listOf())

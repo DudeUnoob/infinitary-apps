@@ -32,3 +32,10 @@ resources/axi-bin/*.cmd text eol=crlf
 # line endings, and git apply then reads every line as differing from the LF
 # file pnpm installs.
 patches/*.patch -text
+
+# Vendored pstack and the runbook guidance copied from it.
+# Keep checksums identical on Windows checkouts with core.autocrlf enabled.
+third_party/pstack/** -text linguist-vendored
+resources/runbooks/pstack/** -text
+resources/runbooks/pstack/skills/** linguist-vendored
+resources/runbooks/pstack/skills/pstack-entry/** -linguist-vendored

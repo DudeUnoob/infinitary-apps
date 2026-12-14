@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "pstack-retired-guidance",
+      "reason": "The contributor runbook generator retires files removed upstream. The bundled app is unchanged."
+    }
+  ]
+}

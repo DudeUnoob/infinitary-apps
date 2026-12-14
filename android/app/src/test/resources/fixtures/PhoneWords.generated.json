@@ -5296,6 +5296,8 @@
   {"said":{"m":"settingsRunbookOutsideWorkItemsName"},"words":"Outside work items"},
   {"said":{"m":"settingsRunbookProgramsDescription"},"words":"How work a script can decide becomes a program: the first mate hands it to a crewmate, which writes and starts it."},
   {"said":{"m":"settingsRunbookProgramsName"},"words":"Programs"},
+  {"said":{"m":"settingsRunbookPstackDescription"},"words":"Ask for pstack to reproduce a bug, fix it and verify the result before opening a pull request."},
+  {"said":{"m":"settingsRunbookPstackName"},"words":"pstack"},
   {"said":{"m":"settingsRunbookPullCommentsDescription"},"words":"A crewmate answers comments on its pull request until it merges: clear fixes by itself, unclear ones as a choice for you."},
   {"said":{"m":"settingsRunbookPullCommentsName"},"words":"Pull request comments"},
   {"said":{"m":"settingsRunbookSequencesDescription"},"words":"How the first mate approaches planning, building, fixing and research."},

@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "native-pstack",
+      "kind": "feature",
+      "area": "settings",
+      "title": "Use pstack for coding tasks",
+      "body": "Turn on pstack in Settings under Runbooks. Ask your first mate to use it to reproduce a bug, fix it and check the result with your crew.",
+      "noPicture": "The runbook uses the existing switch and task controls.",
+      "docsSite": ["runbooks"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

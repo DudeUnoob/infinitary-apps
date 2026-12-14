@@ -6615,6 +6615,8 @@
     <string name="settingsRunbookOutsideWorkItemsName">外部工作项</string>
     <string name="settingsRunbookProgramsDescription">脚本能决定的工作如何变成程序：大副把它交给一位船员，由船员编写并启动。</string>
     <string name="settingsRunbookProgramsName">程序</string>
+    <string name="settingsRunbookPstackDescription">要求使用 pstack 来复现并修复错误，在验证结果后再创建拉取请求。</string>
+    <string name="settingsRunbookPstackName">pstack</string>
     <string name="settingsRunbookPullCommentsDescription">船员会回复自己拉取请求上的评论，直到合并：明确的修复自己完成，不明确的交给你选择。</string>
     <string name="settingsRunbookPullCommentsName">拉取请求评论</string>
     <string name="settingsRunbookSequencesDescription">大副如何着手规划、构建、修复和调研。</string>

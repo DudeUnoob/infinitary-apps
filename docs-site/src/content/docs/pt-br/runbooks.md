@@ -7,7 +7,7 @@ source:
   "#turn-a-runbook-on-or-off":
     "4a743c64bda75e82"
   "#the-built-in-runbooks":
-    "c2a98d4013104fb3"
+    "9e1ee7933f6b7412"
   "#read-a-runbook":
     "24bd42779c54ae45"
   "#make-your-own":
@@ -57,9 +57,10 @@ Um manual desativado não orienta ninguém, mas continua na lista, então você 
 ## Os manuais incluídos {#the-built-in-runbooks}
 
 A maioria dos manuais incluídos começa ativada.
-Seis começam desativados até você ativá-los: **Batched pull requests**, **Pull request comments**, **Heartbeat**, **Computer cleanup**, **Advanced architecture** e **Formal verification**.
+Sete começam desativados até você ativá-los: **pstack**, **Batched pull requests**, **Pull request comments**, **Heartbeat**, **Computer cleanup**, **Advanced architecture** e **Formal verification**.
 **Computer cleanup** começa desativado só em uma instalação nova: se você já usava o Infinitary, ele mantém a configuração que você tinha.
 
+- **pstack**: Peça para usar o pstack para reproduzir um erro, corrigi-lo e verificar o resultado antes de abrir um pull request.
 - **Common workflows**: como seu imediato encara o planejamento, a construção, as correções e a pesquisa.
 - **Delivery judgment**: como os tripulantes avaliam as verificações, os reparos e quando uma mudança está pronta para ser mesclada, no trabalho que passa por uma solicitação de pull.
 - **Testing rules**: o que testar quando um tripulante planeja ou muda um projeto.

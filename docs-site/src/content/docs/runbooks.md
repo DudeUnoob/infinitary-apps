@@ -36,9 +36,10 @@ A runbook that is off guides nobody, but it stays in the list, so you can turn i
 ## The built-in runbooks
 
 Most built-in runbooks start on.
-Six start off until you turn them on: **Batched pull requests**, **Pull request comments**, **Heartbeat**, **Computer cleanup**, **Advanced architecture** and **Formal verification**.
+Seven start off until you turn them on: **pstack**, **Batched pull requests**, **Pull request comments**, **Heartbeat**, **Computer cleanup**, **Advanced architecture** and **Formal verification**.
 **Computer cleanup** starts off only on a new install: if you used Infinitary before, it keeps the setting you had.
 
+- **pstack**: Ask for pstack to reproduce a bug, fix it and verify the result before opening a pull request.
 - **Common workflows**: how your first mate approaches planning, building, fixing and research.
 - **Delivery judgment**: how crewmates judge checks, repairs and when a change is ready to merge, for work that goes through a pull request.
 - **Testing rules**: what to test when a crewmate plans or changes a project.

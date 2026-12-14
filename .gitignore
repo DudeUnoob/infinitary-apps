@@ -34,3 +34,6 @@ tests/browser/__screenshots__/
 /src/shared/i18n/translations/
 /src/panels/*/messages.generated.ts
 /resources/runbooks/*/*/messages.generated.ts
+
+# Local pstack model and effort choices.
+/.infinitary/pstack-models.mdc

@@ -348,6 +348,7 @@ describe("every workflow", () => {
       "linux-packages.yml:build",
       "linux-packages.yml:build-arm64",
       "mac-installer.yml:build",
+      "pstack-installers.yml:build",
       "release.yml:release",
       "windows.yml:build",
     ]);

@@ -6615,6 +6615,8 @@
     <string name="settingsRunbookOutsideWorkItemsName">외부 작업 항목</string>
     <string name="settingsRunbookProgramsDescription">스크립트로 정할 수 있는 작업이 프로그램이 되는 방식: 일등항해사가 선원에게 맡기면 선원이 작성하고 시작해요.</string>
     <string name="settingsRunbookProgramsName">프로그램</string>
+    <string name="settingsRunbookPstackDescription">pstack을 요청하면 버그를 재현하고 수정한 다음 결과를 확인하고 풀 리퀘스트를 열어요.</string>
+    <string name="settingsRunbookPstackName">pstack</string>
     <string name="settingsRunbookPullCommentsDescription">선원이 병합될 때까지 자기 끌어오기 요청의 댓글에 답해요. 분명한 수정은 직접 하고, 분명하지 않은 건 선택지로 보여 드려요.</string>
     <string name="settingsRunbookPullCommentsName">끌어오기 요청 댓글</string>
     <string name="settingsRunbookSequencesDescription">일등항해사가 계획, 구현, 수정, 조사를 어떻게 진행하는지.</string>

@@ -5934,6 +5934,8 @@
 "settingsRunbookOutsideWorkItemsName" = "Externe Arbeitselemente";
 "settingsRunbookProgramsDescription" = "Wie Arbeit, die ein Skript entscheiden kann, zu einem Programm wird: Der erste Offizier gibt sie einem Crewmitglied, das es schreibt und startet.";
 "settingsRunbookProgramsName" = "Programme";
+"settingsRunbookPstackDescription" = "Bitte um pstack, um einen Fehler nachzustellen, zu beheben und das Ergebnis vor dem Öffnen eines Pull Requests zu prüfen.";
+"settingsRunbookPstackName" = "pstack";
 "settingsRunbookPullCommentsDescription" = "Ein Crewmitglied beantwortet Kommentare zu seinem Pull Request, bis er gemergt ist: klare Korrekturen selbst, unklare als Wahl für dich.";
 "settingsRunbookPullCommentsName" = "Pull-Request-Kommentare";
 "settingsRunbookSequencesDescription" = "Wie der erste Offizier Planung, Umsetzung, Fehlerbehebung und Recherche angeht.";

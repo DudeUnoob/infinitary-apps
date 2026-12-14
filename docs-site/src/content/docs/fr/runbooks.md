@@ -7,7 +7,7 @@ source:
   "#turn-a-runbook-on-or-off":
     "4a743c64bda75e82"
   "#the-built-in-runbooks":
-    "c2a98d4013104fb3"
+    "9e1ee7933f6b7412"
   "#read-a-runbook":
     "24bd42779c54ae45"
   "#make-your-own":
@@ -57,9 +57,10 @@ Une procédure désactivée ne guide personne, mais elle reste dans la liste, po
 ## Les procédures intégrées {#the-built-in-runbooks}
 
 La plupart des procédures intégrées sont activées au départ.
-Six restent désactivées jusqu’à ce que vous les activiez : **Demandes de tirage groupées**, **Commentaires de demande de tirage**, **Battement de cœur**, **Nettoyage de l’ordinateur**, **Architecture avancée** et **Vérification formelle**.
+Seven restent désactivées jusqu’à ce que vous les activiez : **pstack**, **Demandes de tirage groupées**, **Commentaires de demande de tirage**, **Battement de cœur**, **Nettoyage de l’ordinateur**, **Architecture avancée** et **Vérification formelle**.
 **Nettoyage de l’ordinateur** n’est désactivée au départ que sur une nouvelle installation : si vous utilisiez déjà Infinitary, elle garde le réglage que vous aviez.
 
+- **pstack**: Demandez à utiliser pstack pour reproduire un bug, le corriger et vérifier le résultat avant d’ouvrir une demande de tirage.
 - **Flux de travail courants** : la façon dont votre second aborde la planification, la construction, les corrections et les recherches.
 - **Jugement de livraison** : la façon dont les équipiers jugent les vérifications, les réparations et le moment où une modification est prête à fusionner, pour le travail qui passe par une demande de tirage.
 - **Règles de test** : ce qu’il faut tester quand un équipier planifie ou modifie un projet.

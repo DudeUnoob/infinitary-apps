@@ -115,6 +115,7 @@ export const BUILTIN_RUNBOOK_ORDER = [
   "feedback",
   "architecture",
   "formal-verification",
+  "pstack",
 ] as const;
 
 /** The selected section and resource fingerprint share one prompt author. */

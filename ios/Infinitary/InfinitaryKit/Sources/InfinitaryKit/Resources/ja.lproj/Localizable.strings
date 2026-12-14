@@ -5934,6 +5934,8 @@
 "settingsRunbookOutsideWorkItemsName" = "外部の作業項目";
 "settingsRunbookProgramsDescription" = "スクリプトで決められる作業がプログラムになる仕組み：一等航海士が乗組員に渡し、乗組員がそれを書いて開始します。";
 "settingsRunbookProgramsName" = "プログラム";
+"settingsRunbookPstackDescription" = "pstack を指定すると、バグを再現して修正し、結果を確認してからプルリクエストを開きます。";
+"settingsRunbookPstackName" = "pstack";
 "settingsRunbookPullCommentsDescription" = "乗組員はマージされるまで自分のプルリクエストのコメントに答えます。明確な修正は自分で行い、不明確なものはあなたの選択に回します。";
 "settingsRunbookPullCommentsName" = "プルリクエストのコメント";
 "settingsRunbookSequencesDescription" = "一等航海士が計画、構築、修正、調査にどう取り組むか。";

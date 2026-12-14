@@ -79,6 +79,7 @@ export const BUILTIN_RUNBOOK_WORDS: Readonly<
     name: m.settingsRunbookProgramsName,
     description: m.settingsRunbookProgramsDescription,
   },
+  pstack: { name: m.settingsRunbookPstackName, description: m.settingsRunbookPstackDescription },
   "pull-comments": {
     name: m.settingsRunbookPullCommentsName,
     description: m.settingsRunbookPullCommentsDescription,

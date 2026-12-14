@@ -1,0 +1,19 @@
+{
+  "id": "pstack",
+  "name": "pstack",
+  "author": "Lauren Tan (pstack), DudeUnoob (Infinitary port)",
+  "version": "1.0.0",
+  "description": "Ask for pstack to reproduce a bug, fix it and verify the result before opening a pull request.",
+  "firstmate": "guide.md",
+  "firstmateWhen": "a project request names pstack, poteto-mode or a pstack skill",
+  "crew": {
+    "file": "adapter.md",
+    "when": {
+      "place": [
+        "project"
+      ]
+    }
+  },
+  "skills": "skills",
+  "startsOff": true
+}

@@ -7067,6 +7067,8 @@
     <string name="settingsRunbookOutsideWorkItemsName">Itens de trabalho externos</string>
     <string name="settingsRunbookProgramsDescription">Como um trabalho que um script pode decidir vira um programa: o imediato o passa a um tripulante, que o escreve e o inicia.</string>
     <string name="settingsRunbookProgramsName">Programas</string>
+    <string name="settingsRunbookPstackDescription">Peça para usar o pstack para reproduzir um erro, corrigi-lo e verificar o resultado antes de abrir um pull request.</string>
+    <string name="settingsRunbookPstackName">pstack</string>
     <string name="settingsRunbookPullCommentsDescription">Um tripulante responde aos comentários da sua solicitação de pull até o merge: correções claras por conta própria, as incertas como uma escolha para você.</string>
     <string name="settingsRunbookPullCommentsName">Comentários de solicitações de pull</string>
     <string name="settingsRunbookSequencesDescription">Como o imediato aborda planejamento, construção, correções e pesquisa.</string>

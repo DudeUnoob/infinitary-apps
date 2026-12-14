@@ -207,6 +207,7 @@ describe("runbooks over existing prompt and skill doors", () => {
       "computer-cleanup",
       "architecture",
       "formal-verification",
+      "pstack",
     ]);
     const switches = () => Object.fromEntries(books.list().map((book) => [book.id, book.enabled]));
     const allOn = Object.fromEntries(BUILTIN_RUNBOOK_ORDER.map((id) => [id, true]));
@@ -218,6 +219,7 @@ describe("runbooks over existing prompt and skill doors", () => {
       "computer-cleanup": false,
       architecture: false,
       "formal-verification": false,
+      pstack: false,
     });
     const off = { text: runbookGuidesRead(books), crew: books.crew(code) };
     expect(off.text).not.toContain("# Advanced architecture");
@@ -236,6 +238,7 @@ describe("runbooks over existing prompt and skill doors", () => {
       "computer-cleanup": false,
       architecture: false,
       "formal-verification": false,
+      pstack: false,
     });
     const beforeOn = runbookGuidesRead(updated);
     updated.set("architecture", true);

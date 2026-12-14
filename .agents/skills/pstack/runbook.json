@@ -1,22 +1,11 @@
 {
   "id": "pstack",
   "name": "pstack",
-  "author": "Infinitary workflow contributors",
-  "version": "0.1.0",
-  "description": "Choose a way to tackle a coding task and agree on how to prove it works.",
+  "author": "Lauren Tan (pstack), DudeUnoob (Infinitary port)",
+  "version": "1.0.0",
+  "description": "Run Lauren Tan's pstack playbooks with Infinitary crew and project delivery settings.",
   "firstmate": "guide.md",
-  "firstmateWhen": "the captain requests pstack or poteto-mode for project work",
-  "crew": [
-    {
-      "file": "workflow.md",
-      "when": {
-        "kind": ["research", "plan", "implement", "fix", "chore"],
-        "place": ["project"]
-      }
-    },
-    {
-      "file": "review.md",
-      "when": { "kind": ["review"], "place": ["project"] }
-    }
-  ]
+  "firstmateWhen": "a project request names pstack, poteto-mode or a pstack skill",
+  "crew": { "file": "adapter.md", "when": { "place": ["project"] } },
+  "skills": "skills"
 }

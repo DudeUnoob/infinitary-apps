@@ -1,31 +1,41 @@
-# Try pstack on one change
+# pstack for Infinitary
 
-Start with a question in a fresh coding session in this checkout.
+This fork includes [Lauren Tan's complete Cursor plugin](../../../third_party/pstack/README.md) and an Infinitary runbook.
+The [original guide](../../../third_party/pstack/docs/guide/README.md) walks through setup, a first change, verification and overnight work.
 
-> Use pstack. Trace how a runbook switch affects an already running task and a new task. Cite the code that decides each case. Stop before editing.
+## Start here
 
-Then try a small change on a scratch branch.
+In a fresh coding session in this checkout, ask for the pstack project skill by name.
+To use it through the first mate, run `git rev-parse --show-toplevel` on the computer hosting Infinitary.
+Append `/.agents/skills/pstack` to that path and ask the first mate to add a runbook from the resulting absolute folder.
+Review the source and choose **Add it**. Start a new project task. If you installed the earlier version, add this version again.
 
-> Use pstack. Extend this example so a project retrieval assignment gets the investigation guidance too. First show a failing routing test. Keep personal tasks unaffected. Show the final diff and test results, then stop before pushing.
+> Use pstack /setup-pstack. Show the available models and let me pick a budget.
 
-For a second opinion, give a fresh reviewer the original request and the branch.
+> Use pstack /poteto-mode. Trace what happens to an installed skill when the project already has one with the same name. Cite the code. Read only.
 
-> Use pstack to review this branch. Try to get the new guidance in a personal task. Show what you tried and flag missing evidence. Leave the files alone.
+> Use pstack /poteto-mode. Check PR 1 in DudeUnoob/infinitary-apps in check mode only. Leave the branch and review threads alone.
 
-## Choose where it runs
+Setup saves local choices in the ignored .infinitary/pstack-models.mdc file in this fork. The slash names go in the message. Infinitary does not register Cursor's command menu.
+For a code change, give a concrete finish check and the point to stop. The lead follows [the original router](skills/poteto-mode/SKILL.md) and its [22 playbooks](skills/poteto-mode/playbooks).
+The [first mate](guide.md) coordinates assignments and the [adapter](adapter.md) maps Cursor operations to the host.
+The project remains responsible for its checks and delivery. In this checkout follow [AGENTS.md](../../../AGENTS.md).
 
-- **This checkout.** Codex and Infinitary crew sessions with project skills enabled discover [SKILL.md](SKILL.md). Ask for pstack by name. In a client without project skill discovery, point it at that file.
-- **Infinitary across projects.** Run `git rev-parse --show-toplevel` on the home computer and append `/.agents/skills/pstack` to the result. Ask the first mate to add a runbook from that absolute folder. Review the source and reach, then choose **Add it**. Start a new task with “Use pstack”. Adding the runbook copies the folder. Add the updated version again after changing it.
+## What travels
 
-While enabled, the runbook lists a [first-mate guide](guide.md) and supplies [work instructions](workflow.md) or [review instructions](review.md) to matching project assignments across projects.
-The instructions ask the agent to apply them only on request. Task type and place control delivery of the text. The app does not parse prompts for a keyword.
-Switch it off under Settings → Runbooks to withdraw the installed guidance from new sessions. The checkout's project skill remains independently available.
+The installed runbook carries the original 60 skill instructions, playbooks, references, worker instructions and both agent profiles.
+Infinitary also lists pstack-entry so a worker can locate instructions hidden from automatic invocation.
+While enabled, the adapter reaches project tasks and the runbook skill catalog is available across sessions, including personal sessions. Activation by request is an instruction. Switch off under Settings → Runbooks to withdraw the installed copy from new sessions. The checkout skill is independent.
 
-## Make it yours
+The installer accepts guidance files only. Keep the full checkout on each computer running scripts and give the lead its absolute third_party/pstack path when working elsewhere.
+The GitHub watcher needs Bun and a recent GitHub CLI with `gh pr checks --json`. A PR with no reported checks can yield a status-query blocker. Verify the check count separately and leave the result unresolved.
+Cursor services, other plugins, model availability and background workers depend on the host. Copying the source does not provision them.
 
-After a task, compare the original finish check with the evidence. If the same correction comes up twice, try a test or type that prevents the mistake. Change the playbook only when the decision needs judgment.
-Replay the same request in fresh sessions before and after an edit. Compare the actual diff, observed behavior and unnecessary work. Run `pnpm exec vitest run src/core/runbooks/pstack.test.ts` for discovery and routing.
+## Verify the port
 
-This is a compact adaptation of [Lauren Tan's pstack guide](https://github.com/cursor/plugins/tree/ff7fef59d8ac8536d08708e1478b23a7877165bb/pstack/docs/guide).
-The [Claude Code harness](https://github.com/cursor/plugins/tree/ff7fef59d8ac8536d08708e1478b23a7877165bb/harness/pstack) is generated from the same source.
-This example uses Infinitary's own assignment, review and delivery mechanisms. It does not install Cursor plugins, select models, start background work or grant merge authority.
+The [source revision](https://github.com/cursor/plugins/tree/ff7fef59d8ac8536d08708e1478b23a7877165bb/pstack) has Git tree ID `defc4895e1ba72b7192d051a9560ee9d0c6ad363`. Compare with `git rev-parse HEAD:third_party/pstack`.
+The [Claude Code tree](https://github.com/cursor/plugins/tree/ff7fef59d8ac8536d08708e1478b23a7877165bb/harness/pstack) is a generated adapter to the same source.
+The original [MIT license](LICENSE.txt) applies to pstack.
+
+After updating the source, run `node scripts/pstack.mjs`, review removed or renamed files, then run `pnpm exec vitest run src/core/runbooks/pstack.test.ts`.
+The test opens the staged files through the Pi loader in a fresh directory and compares them with the original.

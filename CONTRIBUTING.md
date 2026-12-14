@@ -54,7 +54,7 @@ Each account without write access to the project may have at most 3 pull request
 
 ## How the code is worked on
 
-For an optional guided workflow, [try pstack](.agents/skills/pstack/README.md) on a read-only question, a small change and a review.
+For an optional guided workflow, [try pstack](.agents/skills/pstack/README.md) with the original skills and playbooks.
 
 `AGENTS.md` and the pages under `docs/` it points to (`docs/README.md`) are the project's own account of how it is built, tested and released, and they apply to people as much as to agents. The short version:
 

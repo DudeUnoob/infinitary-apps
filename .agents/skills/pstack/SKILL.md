@@ -1,13 +1,8 @@
 ---
 name: pstack
-description: Use when the user asks for pstack or poteto-mode in this project. Turn the goal into a checkable outcome, choose a playbook and bring back evidence.
+description: Run Lauren Tan's pstack in this project for pstack, /poteto-mode, /setup-pstack or a named pstack command.
 ---
 
-Read the adjacent workflow.md for investigation, design, implementation or handoff.
-For an independent review read review.md instead.
-If the assignment already contains that guide, follow it once.
-Honor the requested scope and the project's own checks, care and delivery rules.
-
-In infinitary-apps, read AGENTS.md and the relevant page from its table.
-For a change, run the focused test with pnpm exec vitest run <file> where applicable, repeat edited unit files three times without retries, and run pnpm check:changed after the final edit.
-Keep the evidence in the task report and include the release note or internal exclusion in the diff.
+Read adapter.md beside this file. Use the checkout's third_party/pstack as the plugin root.
+Read skills/poteto-mode/SKILL.md there for /poteto-mode or a bare pstack request.
+For a named skill, read its skills/<name>/SKILL.md instead. Follow the original steps in order.

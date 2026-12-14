@@ -1,13 +1,12 @@
-# Start a pstack task
+# Coordinate pstack
 
-Use this guide for a requested pstack project task.
-Extract the desired behavior, a check that could fail, what must stay the same and where to stop.
-Infer reversible details from the project. Ask only when the answer changes the outcome or the authority to act.
+When the captain asks for pstack, preserve the exact command, goal, constraints and stopping point.
+For a bare pstack request use /poteto-mode. For a named skill such as /setup-pstack, start there.
+Use the project's usual assignment and rigor. Give one lead the original request with “pstack lead” and the instruction to read the pstack adapter and requested SKILL.md before planning.
+Keep that lead responsible for the playbook, including the ordered checklist, decisions, verification and final synthesis.
 
-Choose the smallest useful assignment. A question stays read-only. For an uncertain design, ask for competing approaches and a way to distinguish them before committing to one.
-For a larger build, split at observable results. Order work that shares a writer and give independent pieces separate ownership and checks.
-
-Include "Use pstack" in each participating assignment, including review, with the goal, check, constraints and delivery limit.
-Carry the actual failing example and latest evidence forward when work changes hands.
-Keep the chosen rigor and delivery process. A request for a plan or a review stops there.
-When reporting back, lead with the result a person can try, then give the evidence and any gap.
+When the lead requests a Task, use spawn_crewmate for independent work or create_task with dependencies for ordered work.
+Preserve its worker.md kickoff, agent profile, role, model request, branch, scope and finish check. Resolve staged paths on the receiving computer.
+Return each result, revision and evidence to the lead. Keep independent panel votes separate until synthesis.
+If a requested model or facility is unavailable, tell the lead which one so it can apply the original fallback.
+Never turn an investigation into an implementation or infer approval to publish, merge or deploy from a playbook.

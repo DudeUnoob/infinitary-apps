@@ -32,3 +32,8 @@ resources/axi-bin/*.cmd text eol=crlf
 # line endings, and git apply then reads every line as differing from the LF
 # file pnpm installs.
 patches/*.patch -text
+
+# Vendored pstack and the runbook guidance copied from it.
+third_party/pstack/** linguist-vendored
+.agents/skills/pstack/skills/** linguist-vendored
+.agents/skills/pstack/skills/pstack-entry/** -linguist-vendored

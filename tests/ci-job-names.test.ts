@@ -228,6 +228,16 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
     trigger: "Manual request",
     scenario: { github: { event_name: "workflow_dispatch" } },
   },
+  {
+    file: "pstack-installers.yml",
+    trigger: "Branch push",
+    scenario: { github: { event_name: "push", repository: "DudeUnoob/infinitary-apps" } },
+  },
+  {
+    file: "pstack-installers.yml",
+    trigger: "Manual request",
+    scenario: { github: { event_name: "workflow_dispatch", repository: "DudeUnoob/infinitary-apps" } },
+  },
   // One round, and three side by side on the one installer.
   ...["[1]", "[1,2,3]"].map((rounds) => ({
     file: "windows.yml",

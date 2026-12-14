@@ -1,8 +1,7 @@
 name: Infinitary pstack installers
 on:
   push:
-    branches: [feat/native-pstack, build/pstack-installers]
-    paths: [.github/workflows/pstack-installers.yml, .gitattributes]
+    branches: [build/pstack-installers]
   workflow_dispatch:
 
 permissions:
@@ -10,6 +9,7 @@ permissions:
 
 jobs:
   build:
+    name: ${{ github.event_name == 'push' && 'Branch push' || 'Manual request' }} · Build pstack installer (${{ matrix.os }})
     if: github.repository == 'DudeUnoob/infinitary-apps'
     strategy:
       fail-fast: false
@@ -31,18 +31,22 @@ jobs:
         with:
           go-version-file: tailscale-helper/go.mod
           cache: false
+      - uses: ./.github/actions/pnpm
+      - uses: ./.github/actions/electron-download
       - name: Build desktop app and check the embedded runbook
         run: |
-          npm install --global pnpm@11.1.2
           pnpm install --frozen-lockfile
           pnpm build
           node scripts/pstack.mjs
           git diff --exit-code -- resources/runbooks/pstack
           mkdir installers
+      - uses: ./.github/actions/electron-builder-tools
+      - name: Build both architectures of the Mac Tailscale helper
+        if: runner.os == 'macOS'
+        run: node scripts/build-tailscale.ts
       - name: Package and verify universal Mac disk image
         if: runner.os == 'macOS'
         run: |
-          node scripts/build-tailscale.ts
           pnpm exec electron-builder --mac dmg --universal --config electron-builder.dev.yml --publish never \
             -c.productName='Infinitary pstack' -c.mac.extendInfo.CFBundleDisplayName='Infinitary pstack' \
             -c.dmg.title='Infinitary pstack' -c.dmg.artifactName=Infinitary-pstack-mac-universal.dmg
@@ -65,6 +69,10 @@ jobs:
           grep -F "Infinitary $version " <<< "$answer"
           echo 'RESOURCES=dist/win-unpacked/resources' >> "$GITHUB_ENV"
           cp dist/Infinitary-pstack-windows-x64-setup.exe installers/
+      - uses: ./.github/actions/electron-builder-tools
+        if: ${{ !cancelled() }}
+        with:
+          save: 'true'
       - name: Compare the packaged pstack files to the source
         run: |
           diff -r resources/runbooks/pstack "$RESOURCES/self-source/resources/runbooks/pstack"
@@ -77,8 +85,9 @@ jobs:
           retention-days: 7
 
   publish:
+    name: ${{ github.event_name == 'push' && 'Branch push' || 'Manual request' }} · Publish pstack installers (Linux)
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 15
     permissions:
       contents: write

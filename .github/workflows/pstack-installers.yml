@@ -105,6 +105,10 @@ jobs:
           mac=Infinitary-pstack-mac-universal.dmg
           win=Infinitary-pstack-windows-x64-setup.exe
           sha256sum "$mac" "$win" > SHA256SUMS.txt
+          if gh release view "pstack-$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft | grep -qx true; then
+            gh release upload "pstack-$GITHUB_RUN_ID" "$mac" "$win" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY"
+            exit 0
+          fi
           gh release create "pstack-$GITHUB_RUN_ID" "$mac" "$win" SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
             --title "Infinitary pstack (${GITHUB_SHA:0:8})" \

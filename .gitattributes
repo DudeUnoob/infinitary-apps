@@ -34,6 +34,8 @@ resources/axi-bin/*.cmd text eol=crlf
 patches/*.patch -text
 
 # Vendored pstack and the runbook guidance copied from it.
-third_party/pstack/** linguist-vendored
+# Keep checksums identical on Windows checkouts with core.autocrlf enabled.
+third_party/pstack/** -text linguist-vendored
+resources/runbooks/pstack/** -text
 resources/runbooks/pstack/skills/** linguist-vendored
 resources/runbooks/pstack/skills/pstack-entry/** -linguist-vendored

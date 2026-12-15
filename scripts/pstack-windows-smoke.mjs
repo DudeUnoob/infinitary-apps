@@ -1,7 +1,7 @@
 // Run only in the disposable account of the hosted Windows build job.
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { chromium } from "@playwright/test";
@@ -10,7 +10,31 @@ assert.equal(process.platform, "win32");
 assert.equal(process.env.RUNNER_ENVIRONMENT, "github-hosted");
 assert.equal(process.env.GITHUB_ACTIONS, "true");
 const dir = join(process.env.APPDATA, "infinitary-dev");
-mkdirSync(dir, { recursive: true });
+// The elevated hosted account can create folders with a different default
+// owner. Seed the same private folder a standard desktop user would own.
+// Refuse to take ownership of an existing profile, even on the test machine.
+execFileSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", `
+  $ErrorActionPreference = 'Stop'
+  $dir = Join-Path $env:APPDATA 'infinitary-dev'
+  $me = [Security.Principal.WindowsIdentity]::GetCurrent().User
+  if (Test-Path -LiteralPath $dir) {
+    $existing = Get-Item -LiteralPath $dir
+    if ($existing.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Unexpected profile link' }
+    $acl = Get-Acl -LiteralPath $dir
+    if ($acl.GetOwner([Security.Principal.SecurityIdentifier]) -ne $me) {
+      throw 'An earlier command left a profile under another owner'
+    }
+  } else {
+    $acl = New-Object Security.AccessControl.DirectorySecurity
+    $acl.SetOwner($me)
+    $acl.SetAccessRuleProtection($true, $false)
+    $acl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new($me,'FullControl','ContainerInherit,ObjectInherit','None','Allow'))
+    [IO.Directory]::CreateDirectory($dir, $acl) | Out-Null
+  }
+  $profileAcl = Get-Acl -LiteralPath $dir
+  if ($profileAcl.GetOwner([Security.Principal.SecurityIdentifier]) -ne $me) { throw 'Fixture owner differs' }
+  Write-Host ('Test profile SDDL: ' + ($profileAcl.Sddl -replace 'S-1-5-21-[0-9-]+','<account>'))
+`], { stdio: "inherit" });
 const stop = {
   pid: 13579,
   agent: true,
@@ -73,7 +97,7 @@ try {
   await checkWindow();
 } catch (error) {
   console.error("Recovery marker present", existsSync(marker), "Exit", app.exitCode);
-  console.error("Pages", browser?.contexts().flatMap(c => c.pages()).map(p => p.url().split("?")[0]));
+  console.error("Pages", browser?.contexts().flatMap(c => c.pages()).map(p => p.url().split("?")[0].slice(0, 100)));
   console.error(output.replace(/DevTools listening.*$/gm, ""));
   // A native startup dialog comes before any renderer. Read only its text
   // for this disposable test process. Do not click or accept a prompt.

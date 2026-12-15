@@ -69,9 +69,9 @@ jobs:
             -c.appId=com.getinfinitary.infinitary.dev -c.productName='Infinitary pstack' \
             -c.extraMetadata.infinitaryBuildFlavor=dev -c.nsis.shortcutName='Infinitary pstack' \
             -c.nsis.artifactName=Infinitary-pstack-windows-x64-setup.exe
+          node scripts/pstack-windows-smoke.mjs
           answer="$(cd dist/win-unpacked && ./Infinitary.exe work version)"
           grep -F "Infinitary $VERSION " <<< "$answer"
-          node scripts/pstack-windows-smoke.mjs
           echo 'RESOURCES=dist/win-unpacked/resources' >> "$GITHUB_ENV"
           cp dist/Infinitary-pstack-windows-x64-setup.exe installers/
       - uses: ./.github/actions/electron-builder-tools

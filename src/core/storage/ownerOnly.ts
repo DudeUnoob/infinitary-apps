@@ -347,7 +347,16 @@ $reads = New-Object System.Collections.ArrayList
 foreach ($p in @($ask.read)) {
   if ($null -eq $p) { continue }
   try {
-    $sddl = (Get-Acl -LiteralPath $p).Sddl
+    $acl = Get-Acl -LiteralPath $p
+    $sddl = $acl.Sddl
+    # Windows can spell the built-in local administrator LA in both the
+    # owner and the access list. Resolve that name from this same descriptor,
+    # never by assuming it belongs to the process that is reading the folder.
+    if ($sddl -cmatch '^O:LA(?=[GDS]:)') {
+      $ownerSid = $acl.GetOwner([System.Security.Principal.SecurityIdentifier]).Value
+      $sddl = $sddl -creplace '^O:LA(?=[GDS]:)', ('O:' + $ownerSid)
+      $sddl = $sddl -creplace ';LA\)', (';' + $ownerSid + ')')
+    }
     [void]$reads.Add(@{ path = $p; sddl = $sddl; error = $null })
   } catch {
     [void]$reads.Add(@{ path = $p; sddl = $null; error = $_.Exception.Message })

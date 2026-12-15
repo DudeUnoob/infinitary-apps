@@ -10,6 +10,7 @@ import {
   STANDARD_PLACEHOLDER,
   STANDARD_PLACEHOLDER_SHORT,
   STANDARD_PLACEHOLDER_SHORTEST,
+  showsStageGreeting,
   withDictationKey,
 } from "@shared/firstRun";
 import * as m from "@shared/i18n/messages.generated";
@@ -21,6 +22,7 @@ import { CARD_SIZES } from "../cards/cardGeometry";
 import { VoiceInput } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { useInstalledKeymap } from "../design/core/installedKeys";
+import { isView } from "../devices/viewWords";
 import { ComposerNotice } from "./ComposerNotice";
 import { ControlOffNotice } from "./ControlOffNotice";
 import { scrollShownCard } from "./cardStage";
@@ -29,6 +31,7 @@ import { DiagnosticsNotice } from "./DiagnosticsNotice";
 import { focusTakenElsewhere } from "./focusRecovery";
 import { useCommandKeys } from "./keyHints";
 import { LastTurn, useCardUp } from "./LastTurn";
+import { PotetoBar } from "./PotetoBar";
 import { usePromptFoot } from "./promptFoot";
 import { lastTurnLane, lastTurnRise, promptFoldsRails, promptShellMax } from "./promptGeometry";
 import { foldRails, useShellLayout } from "./shellLayout";
@@ -134,6 +137,7 @@ export const HomePrompt = memo(function HomePrompt() {
   const [focused, setFocused] = useState(false);
   const cardShift = useShellStore((s) => s.cardColumnShift);
   const inputText = useShellStore((s) => s.inputText);
+  const remote = useShellStore((s) => isView(s.thisMac));
   const setInputText = useShellStore((s) => s.setInputText);
   const setInputCaret = useShellStore((s) => s.setInputCaret);
   const keystroke = useShellStore((s) => s.keystroke);
@@ -325,6 +329,9 @@ export const HomePrompt = memo(function HomePrompt() {
         >
           <LastTurn />
         </div>
+        {!remote && !firstRun?.gateOpen && !showsStageGreeting(firstRun, cardUp) && (
+          <PotetoBar focused={focused} input={inputRef} />
+        )}
         <VoiceInput
           mode={recordingHere ? "recording" : "idle"}
           width="100%"

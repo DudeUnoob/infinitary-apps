@@ -8,6 +8,7 @@ import {
   entryRestarts,
   entryWaitMs,
   noteStartedHere,
+  recoverPstackWindow,
   runEnd,
   STARTED_HERE,
   startedHere,
@@ -29,6 +30,15 @@ describe("what a window says once its command stops", () => {
   ): Records => ({
     running: false,
     lastStop: { ...of, stoppedAt: "2026-11-01T09:00:00.000Z", reason, exitCode, lines: [] },
+  });
+  it("opens the fork locally only after a verified failed or replaced Windows run", () => {
+    const updated = { ...recorded("updated", 75), problems: [] };
+    expect(recoverPstackWindow(updated)).toBe(true);
+    expect(recoverPstackWindow({ ...recorded("start-failed", 1), problems: [] })).toBe(true);
+    expect(recoverPstackWindow({ ...recorded("quit", 0), problems: [] })).toBe(false);
+    expect(recoverPstackWindow({ ...updated, running: true })).toBe(false);
+    expect(recoverPstackWindow({ ...updated, running: null })).toBe(false);
+    expect(recoverPstackWindow({ ...updated, problems: ["unreadable"] })).toBe(false);
   });
   const STOPPED_AT = Date.parse("2026-11-01T09:00:00.000Z");
   // The entry's own wait, then the time a window allows a command to welcome it.

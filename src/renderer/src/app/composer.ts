@@ -20,6 +20,7 @@ import type { ImageAttachment } from "../design";
 import { changesOff, isView, messagesWhileReading } from "../devices/viewWords";
 import { voiceController } from "../voice/voiceController";
 import { insertVoiceTranscript } from "../voice/voiceInput";
+import { potetoTurn } from "./poteto";
 import { messageProjectFilter } from "./projectFocus";
 import { isHeldEntry, shownEntry } from "./stack";
 import type { ShellGet, ShellSet, ShellState } from "./store";
@@ -416,7 +417,10 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
       const sendTurn = (draft: string): Promise<void> | undefined => {
         const pastes = get().pastes;
         const attachedFiles = get().attachedFiles;
-        const text = composeTurnText(draft, []);
+        const raw = composeTurnText(draft, []);
+        const text = isView(get().thisMac)
+          ? raw
+          : potetoTurn(raw, messageProjectFilter().focusedProjectId ?? null);
         const attachments = get().attachments;
         const imgs = attachments.length
           ? attachments.map((a) => ({

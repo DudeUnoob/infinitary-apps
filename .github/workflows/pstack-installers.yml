@@ -1,7 +1,7 @@
 name: Infinitary pstack installers
 on:
   push:
-    branches: [build/pstack-installers]
+    branches: [main, build/pstack-installers]
   workflow_dispatch:
 
 permissions:
@@ -10,7 +10,9 @@ permissions:
 jobs:
   build:
     name: ${{ github.event_name == 'push' && 'Branch push' || 'Manual request' }} · Build pstack installer (${{ matrix.os }})
-    if: github.repository == 'DudeUnoob/infinitary-apps'
+    if: github.repository == 'DudeUnoob/infinitary-apps' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/build/pstack-installers')
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     strategy:
       fail-fast: false
       matrix:
@@ -40,6 +42,7 @@ jobs:
           node scripts/pstack.mjs
           git diff --exit-code -- resources/runbooks/pstack
           mkdir installers
+          echo "VERSION=$(node -p 'require("./package.json").version.split("-")[0]')-pstack.$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
       - uses: ./.github/actions/electron-builder-tools
       - name: Build both architectures of the Mac Tailscale helper
         if: runner.os == 'macOS'
@@ -47,7 +50,7 @@ jobs:
       - name: Package and verify universal Mac disk image
         if: runner.os == 'macOS'
         run: |
-          pnpm exec electron-builder --mac dmg --universal --config electron-builder.dev.yml --publish never \
+          pnpm exec electron-builder --mac dmg --universal --config electron-builder.dev.yml --publish never -c.extraMetadata.version="$VERSION" \
             -c.productName='Infinitary pstack' -c.mac.extendInfo.CFBundleDisplayName='Infinitary pstack' \
             -c.dmg.title='Infinitary pstack' -c.dmg.artifactName=Infinitary-pstack-mac-universal.dmg
           app='dist/mac-universal/Infinitary pstack.app'
@@ -57,16 +60,18 @@ jobs:
           echo "RESOURCES=$app/Contents/Resources" >> "$GITHUB_ENV"
           cp dist/Infinitary-pstack-mac-universal.dmg installers/
       - name: Package Windows x64 setup and run its application
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
         if: runner.os == 'Windows'
         run: |
           node scripts/build-tailscale.ts --target=win32-x64
-          pnpm exec electron-builder --win nsis --x64 --config electron-builder.win.yml --publish never \
+          pnpm exec electron-builder --win nsis --x64 --config electron-builder.win.yml --publish never -c.extraMetadata.version="$VERSION" \
             -c.appId=com.getinfinitary.infinitary.dev -c.productName='Infinitary pstack' \
             -c.extraMetadata.infinitaryBuildFlavor=dev -c.nsis.shortcutName='Infinitary pstack' \
             -c.nsis.artifactName=Infinitary-pstack-windows-x64-setup.exe
-          version="$(node -p 'require("./package.json").version')"
+          node scripts/pstack-windows-smoke.mjs
           answer="$(cd dist/win-unpacked && ./Infinitary.exe work version)"
-          grep -F "Infinitary $version " <<< "$answer"
+          grep -F "Infinitary $VERSION " <<< "$answer"
           echo 'RESOURCES=dist/win-unpacked/resources' >> "$GITHUB_ENV"
           cp dist/Infinitary-pstack-windows-x64-setup.exe installers/
       - uses: ./.github/actions/electron-builder-tools
@@ -76,6 +81,8 @@ jobs:
       - name: Compare the packaged pstack files to the source
         run: |
           diff -r resources/runbooks/pstack "$RESOURCES/self-source/resources/runbooks/pstack"
+      - id: version
+        run: echo "version=$VERSION" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: pstack-${{ runner.os }}
@@ -101,11 +108,16 @@ jobs:
         working-directory: installers
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
         run: |
           mac=Infinitary-pstack-mac-universal.dmg
           win=Infinitary-pstack-windows-x64-setup.exe
           sha256sum "$mac" "$win" > SHA256SUMS.txt
-          gh release create "pstack-$GITHUB_RUN_ID" "$mac" "$win" SHA256SUMS.txt \
+          if gh release view "pstack-v$VERSION" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft | grep -qx true; then
+            gh release upload "pstack-v$VERSION" "$mac" "$win" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY"
+            exit 0
+          fi
+          gh release create "pstack-v$VERSION" "$mac" "$win" SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
-            --title "Infinitary pstack (${GITHUB_SHA:0:8})" \
-            --notes "Unofficial fork build from $GITHUB_SHA. The Mac app is locally signed and unnotarized. Windows 11 x64 is experimental and unsigned. Verify checksums before opening. This build uses the Infinitary development profile. Enable pstack under Settings → Runbooks and connect your own provider."
+            --title "Infinitary pstack $VERSION" \
+            --notes "Unofficial fork build from $GITHUB_SHA. The Mac app is locally signed and unnotarized. Windows 11 x64 is experimental and unsigned. Verify checksums before opening. This build uses the Infinitary development profile. Enable Poteto Mode above the home message box. Type / for skills. Future updates come from this fork."

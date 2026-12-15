@@ -1,0 +1,38 @@
+name: Review upstream Infinitary changes
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: write
+concurrency:
+  group: pstack-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    name: ${{ github.event_name == 'schedule' && 'Daily' || 'Manual request' }} · Check upstream main (Linux)
+    if: github.repository == 'DudeUnoob/infinitary-apps'
+    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}
+    timeout-minutes: 5
+    steps:
+      - name: Offer upstream main for review without rewriting the fork
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          head=infinitary-labs:main
+          ahead=$(gh api "$repo/compare/main...$head" --jq .ahead_by)
+          if [[ "$ahead" == 0 ]]; then
+            echo 'The fork includes upstream main.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          url=$(gh api -X GET "$repo/pulls" -f base=main -f head="$head" -f state=open --jq '.[0].html_url // empty')
+          if [[ -z "$url" ]]; then
+            echo "Review $ahead upstream commits at https://github.com/$GITHUB_REPOSITORY/compare/main...$head" >> "$GITHUB_STEP_SUMMARY"
+            url=$(gh api -X POST "$repo/pulls" -f base=main -f head="$head" \
+              -f title='Sync Infinitary upstream main' \
+              -f body='Review upstream changes alongside the pstack customizations. Use a merge commit to preserve upstream ancestry. Resolve any conflicts and check the fork before merging.' --jq .html_url)
+          fi
+          echo "$url" >> "$GITHUB_STEP_SUMMARY"
